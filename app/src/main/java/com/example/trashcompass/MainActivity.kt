@@ -1319,7 +1319,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             } else {
                 Log.d("TrashCompass", "asking the map servers for $cacheKey" + if (silent) " (refresh)" else "")
                 try {
-                    OverpassClient.fetch(OverpassClient.buildQuery(target, lat, lon, radius)).also {
+                    AmenitySource.fetch(target, lat, lon, radius).also {
                         fetchCache[cacheKey] = CachedFetch(here, SystemClock.elapsedRealtime(), it)
                     }
                 } catch (e: CancellationException) {

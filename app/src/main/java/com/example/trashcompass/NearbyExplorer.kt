@@ -14,10 +14,9 @@ object NearbyExplorer {
     /** One kind of feature found nearby, e.g. "Bench", 12 of them, nearest 40 m away. */
     data class Group(val label: String, val target: String, val count: Int, val nearestMeters: Float)
 
-    /** Groups sorted nearest first. Throws IOException if every Overpass mirror fails. */
+    /** Groups sorted nearest first. Throws IOException if every map server fails. */
     suspend fun explore(here: Location): List<Group> {
-        val query = OverpassClient.buildNearbyQuery(here.latitude, here.longitude, RADIUS_METERS)
-        val elements = OverpassClient.fetch(query)
+        val elements = AmenitySource.fetchNearby(here.latitude, here.longitude, RADIUS_METERS)
 
         class Acc(val label: String, val target: String) {
             var count = 0

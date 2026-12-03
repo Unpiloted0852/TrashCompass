@@ -321,3 +321,18 @@ a request; it makes the app ask a small fraction of what it used to.
   `secrets.properties` rather than from the source. Mapillary is still
   the last source tried, so the token is only used when no keyless
   source has a picture.
+
+## v3.10 — Much faster searches
+
+- Searches now go to Geofabrik's Postpass service first. It serves the
+  same OpenStreetMap data as Overpass from a PostGIS database and usually
+  answers in under a second, where the public Overpass servers, often at
+  capacity, could take 10–30 seconds or fail.
+- Overpass is still there as a fallback: if Postpass fails or has not
+  answered within 4 seconds, the Overpass servers are asked as well and
+  the first answer wins. While Postpass is healthy the Overpass servers
+  get no requests from the app at all.
+- "What's around me?" uses the same Postpass-first route.
+- New `PostpassClient` builds the SQL from the same search syntax as
+  `OverpassClient`, so both sources return the same things. Every query
+  filters on a bounding box first so the server can use its spatial index.
